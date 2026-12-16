@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="{{ content.tagline }}">
+  <title>{{ content.architect_name }} | {{ content.site_name }}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="nav-wrap"><nav class="nav container">
+  <a class="brand" href="#top">{{ content.site_name }}<span>.</span></a>
+  <button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+  <div class="nav-links"><a href="#about">About</a><a href="#services">Expertise</a><a href="#projects">Projects</a><a href="#contact" class="nav-cta">Let’s talk <span>↗</span></a></div>
+</nav></header>
+<main id="top">
+<section class="hero container">
+  <div class="hero-copy"><p class="eyebrow"><span class="dot"></span> {{ content.role_title }}</p>
+    <h1>{{ content.hero_headline|linebreaksbr }}</h1><p class="lead">{{ content.hero_intro }}</p>
+    <a class="button" href="#projects">Explore selected work <span>↘</span></a>
+    <div class="hero-stats"><div><strong>{{ content.experience_years }}</strong><small>Years experience</small></div><div><strong>{{ content.projects_count }}</strong><small>Projects delivered</small></div><div><strong>End-to-end</strong><small>Design approach</small></div></div>
+  </div>
+  <div class="hero-art"><div class="art-label">FORM / FUNCTION<br>EST. 2004</div><div class="architecture-art"><div class="tower"></div><div class="block"></div><div class="arch-window"></div><div class="sun"></div></div><div class="art-caption">A considered approach to every space.</div></div>
+</section>
+<section class="about section" id="about"><div class="container about-grid"><p class="eyebrow">01 / THE PRACTICE</p><div><h2>{{ content.about_title }}</h2><p class="body-copy">{{ content.about_text }}</p><p class="signature">{{ content.architect_name }} <span>— {{ content.role_title }}</span></p></div></div></section>
+<section class="section container" id="services"><div class="section-head"><div><p class="eyebrow">02 / WHAT I DO</p><h2>Expertise, from concept<br>to completion.</h2></div><p class="section-note">A complete design perspective, bringing strategy, craft, and detail together.</p></div>
+<div class="service-grid">{% for service in services %}<article class="service-card"><span class="service-number">0{{ forloop.counter }}</span><h3>{{ service.title }}</h3><p>{{ service.description }}</p><span class="arrow">↗</span></article>{% empty %}<article class="service-card"><h3>Architecture & Planning</h3><p>Concept development, planning, and design coordination.</p></article>{% endfor %}</div></section>
+<section class="projects section" id="projects"><div class="container"><div class="section-head"><div><p class="eyebrow">03 / SELECTED WORK</p><h2>Projects with a point<br>of view.</h2></div><p class="section-note">A selection of spaces designed to serve, inspire, and endure.</p></div>
+<div class="project-grid">{% for project in projects %}<article class="project-card"><div class="project-image {% cycle 'image-one' 'image-two' 'image-three' 'image-four' %}" {% if project.image_url %}style="background-image:url('{{ project.image_url }}')"{% endif %}><span>{{ project.category }}</span><div class="image-shape"></div></div><div class="project-meta"><div><h3>{{ project.title }}</h3><p>{{ project.location }}{% if project.location and project.year %} · {% endif %}{{ project.year }}</p></div><span>↗</span></div><p class="project-description">{{ project.description }}</p></article>{% empty %}<p class="empty-state">Add your portfolio projects in the Django Admin panel to display them here.</p>{% endfor %}</div></div></section>
+<section class="contact section container" id="contact"><div class="contact-panel"><p class="eyebrow">04 / START A CONVERSATION</p><h2>Have a space in mind?<br><em>Let’s make it matter.</em></h2><a class="button button-light" href="mailto:{{ content.email }}">Discuss your project <span>↗</span></a><div class="contact-details"><span>{{ content.email }}</span><span>{{ content.phone }}</span><span>{{ content.location }}</span></div></div></section>
+</main><footer class="footer container"><a class="brand" href="#top">{{ content.site_name }}<span>.</span></a><p>{{ content.footer_text }}</p><span>© <span id="year"></span> {{ content.architect_name }}</span></footer>
+<script src="{% static 'js/main.js' %}"></script>
+</body></html>
